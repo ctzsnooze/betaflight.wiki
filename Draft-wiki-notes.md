@@ -2,7 +2,7 @@
 
 This new feature, enabled by default in betaflight 3.4 for all gyro types, is intended to reduce the severity and duration of un-commanded severe yaw spins.  
 
-If a quadcopter clips a gate, tree, branch or other object in such a way as to cause a high rate yaw spin, it may go into a 'never-ending' uncontrollable spin, making a distinctive warbling noise and climbing rapidly. These became known as Yaw Spin To The Moon (YSTTM) events.   Some resolved quickly, some slowly and some seemed to go on forever.
+If a quadcopter clips a gate, tree, branch or other object in such a way as to cause a high rate yaw spin, it may go into a 'never-ending' uncontrollable spin, making a distinctive warbling noise and climbing rapidly. These became known as Yaw Spin To The Moon (YSTTM) events.   Some resolved quickly, some took a second or two, and some seemed to go on forever.
 
 This code is intended primarily for FPV pilots, especially racers or people who fly close to obstacles.  LOS acro pilots who use high yaw rates may prefer to disable it.
 
