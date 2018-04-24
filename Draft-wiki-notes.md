@@ -24,7 +24,11 @@ It then assigns full motor authority to the correction of the spin.  One pair of
 
 ### Should I lower the threshold?
 
-If set to 1000, the total time spent in a typical out of control yaw spin will be approximately halved compared to a threshold of 1950.  1950 was chosen purely to avoid false triggering by LOS acro pilots.  A threshold of about 1000 should result in a return to normal control in only about 300-500ms, even with very high rate spins.  Values of say 600 will trigger even earlier, further shortening total recovery time, but they won't 'let go' until the spin rate gets below 500.
+If set to 1000, the total time spent in a typical out of control yaw spin will be approximately halved compared to a threshold of 1950.  
+
+1950 was chosen purely to avoid false triggering by LOS acro pilots.  
+
+A threshold of about 800 - 1000 is better for FPV pilots.  It should result in a return to normal control in about a quarter of a second.
 
 False triggering will occur if the quad's yaw rate exceeds the threshold during normal flying.  It is very unusual for FPV pilots to exceed 500 in normal racing, including during very quick turns.  Exceeding 500 typically requires the pilot to perform 'tricks' involving sustained commanded yaw spins.  
 
