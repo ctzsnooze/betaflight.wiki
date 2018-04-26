@@ -13,7 +13,7 @@ yaw_spin_recovery can be enabled or disabled in the CLI:
 
 ```set yaw_spin_recovery = ON``` or ```set yaw_spin_recovery = OFF``` 
 
-The 'threshold' value is the spin rate, in degrees per second, at which the spin protection kicks in.  The default threshold of 1950 was chosen to minimise false triggering.  For FPV, a lower value, e.g. around 800-1000, or 100-200 above your maximum configured yaw rate, is recommended.  
+The 'threshold' value is the spin rate, in degrees per second, at which the spin protection kicks in.  The default threshold of 1950 was chosen to minimise false triggering.  For FPV, a lower value, e.g. around 800-1000, or 100-200 above your maximum configured yaw rate, is recommended, for example:
 
 ```set yaw_spin_threshold = 850```
 
