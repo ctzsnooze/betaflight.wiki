@@ -51,6 +51,16 @@ ICM gyros are susceptible to overflow-inversion problems if exposed to very high
 
 That would require valid accelerometer and mag sensor data, which could be inaccurate immediately after a crash.  In any case, it would take time, may interfere with more accurate pilot inputs, might glitch at the point of transfer back to acro mode and may point you the wrong way in absolute terms.
 
+### What would happen if I set the threshold too low?
+
+Yaw will jitter around whenever commanded yaw rate is held long enough for the quad to hit the yaw spin protection threshold, and normal pitch and roll control would get a bit messed up.
+
+In normal FPV flying and racing, actual yaw rates more than 500 degrees/sec are unusual even in the fastest turns.  However, some FPV freestyle pilots like to do fast yaw spins, and may set a maximum yaw spin rate (in the rates part of the configurator) as high as 1000, and actually achieve that sometimes.  
+
+If, say, the quad was configured for yaw rates of 1000 degrees/second and the yaw spin protection threshold was set at 800, and if the pilot then did a flat yaw spin by holding yaw at 100% with pitch and roll centred... the quad would rotate faster and faster, using one pair of motors to generate the yaw.  When the quad hit the yaw spin protection point of 800, the *opposite* pair of motors would spin maximally, quickly slowing the yaw rate down to 700 degrees/second.  This would probably take only 100ms.  The quad might climb momentarily and wobble a bit, and for this short time there would be zero pitch and roll authority.  This would quickly terminate, and if the higher yaw spin rate was still being commanded, the quad would again speed up to 800 degrees per second.  An FPV pilot would see the yaw rate jittering between 700 and 800, there may be some pitch and roll artefacts, and the quad would make a strange noise.  
+
+If this happens just turn the threshold up a bit.
+
 ### What does it look like in a blackbox log?
 
 Here is a real log of clipping the ground during an arcing turn with an MPU gyro.  It's only a small impact.  Peak yaw rate of about -1800 degrees/sec is attained within 2ms, exceeding the threshold of 800 and initiating yaw_spin_protection.  At that point, two motors get 100% drive and the opposing pair 0% drive, resulting in maximum authority to slow the spin.  During this time the roll and yaw components passively rotate the quad (it does a kind of axle roll around one arm at the same time).  After about 120ms yaw rate drops below 700, then there is a 20ms delay period, and about 140ms after impact, normal PID control is returned to the pilot.  The quad still is rolling in excess of 2000 degrees per second but now that the quad is not spinning, the PID system corrects this within about another 140ms.  The quad becomes flyable again about ¼ second after impact.  Note that if the threshold was set at default value of 1950, the yaw_spin_protection code would not be activated with this impact.  
