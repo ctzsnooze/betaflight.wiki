@@ -1,12 +1,12 @@
 ## Yaw Spin Recovery Notes
 
-This new feature, enabled by default in betaflight 3.4 for all gyro types, is intended to reduce the severity and duration of un-commanded severe yaw spins, particularly for FPV pilots with MPU60x0 gyros.  
+This new feature, enabled by default in betaflight 3.4 for all gyro types, reduces the severity and duration of un-commanded severe yaw spins.  It is intended primarily for FPV pilots and works best with MPU gyros.  
 
-If a quadcopter clips a gate, tree, branch or other object in such a way as to cause a high rate yaw spin, it may go into a 'never-ending' uncontrollable spin, making a distinctive warbling noise and climbing rapidly. If they seemed to go on forever, they were called Yaw Spin To The Moon (YSTTM) events.
+If a quadcopter clips a gate, tree, branch or other object in such a way as to cause a high rate yaw spin, it may go into a 'never-ending' uncontrollable spin, making a distinctive warbling noise and climbing rapidly. Some seemed to never end, and were called Yaw Spin To The Moon (YSTTM) events.
 
-LOS acro pilots who use high yaw rates may prefer to disable this code.
+LOS acro pilots who use high yaw rates may prefer to disable this function.
 
-It works best with MPU60x0 gyros, and is much less useful for ICM gyros (see below).
+It works best with MPU gyros, and is much less useful for ICM gyros, due to their need for overflow protection (see below).
 
 ### Usage
 
@@ -34,15 +34,21 @@ False triggering will occur if the quad's yaw rate exceeds the threshold during 
 
 Personally, I run 800 and find that works very well for me.  My maximum yaw rate is configured to 830 but even if I do a deliberate full yaw spin, I don't see anything suggesting that I hit the limit.
 
-### What should I do, with this code active, if I clip a gate spin?
+### What should I do if I clip a gate and spin?
 
-For most gate clips, no specific actions are required by the pilot.  The safest thing to do is to cut throttle, centre sticks, and mentally prepare for either re-gaining control, or disarming.  When triggered, the quad effectively gets driven with 50% effective throttle.  It will accelerate briefly in the axis of the spin, but control should be returned to the pilot quickly, and without a large change in altitude.  Hence there should be no need to increase throttle manually.  If the spin is prolonged, there may be a gyro overflow, a badly bent prop or some other hardware problem.
+No specific actions are required by the pilot.  The safest thing to do is to cut throttle, centre sticks, and mentally prepare for either re-gaining control, or disarming.  
 
-Control will be returned to the pilot once the spin rate falls below threshold.  Typically the quad will still be spinning quite fast at that instant, but since all PIDs will be active, they will quickly finish stabilising the quad.    By the time the pilot can see which way the quad is pointing, they should be back in control.  
+When yaw spin protection is triggered, the quad gets driven with 50% effective throttle.  It will accelerate briefly in the direction of the spin axis, but control should be returned to the pilot quickly, and should not climb much.  There is no need to increase throttle manually.  
 
-### I have an ICM gyro, will this work with gyro_overflow_detect = ON
+Control will be returned to the pilot 20ms after the spin rate falls to 100 degrees/sec below threshold.  Although the quad will still be spinning, all PIDs will be active, and they will quickly finish stabilising the quad.  By the time the pilot can see which way the quad is pointing, the quad should be easy to control. 
 
-If gyro_overflow_detect is ON and you clip a gate and spin fast, and if you have an ICM or other overflow-susceptible type of gyro, the overflow protection will kick in and disable all PIDs.  This will happen at any spin rate above 1980 degrees/second.  Because the FC then won't know which the actual direction of the spin, it will slow down all motors to their minimum / idle throttle value, and hold them there until the spin resolves passively.  This can take several seconds.  Normal behaviour only returns when all axes fall below 1950 degrees per second.  Although it is slowing down, 1950 degrees/second is still a very fast spin.  From this point it can take quite a while to recover if there is mixed pitch and roll wobble as well as the spin.  yaw_spin_recovery, if configured at a low threshold (say 800) will speed up this final recovery stage, but not make a big overall difference.
+If the spin is prolonged, for example lasts more than half a second, there may be a gyro overflow, a badly bent prop or some other hardware problem, and the pilot should disarm.
+
+ 
+
+### I have an ICM gyro, will this work with gyro_overflow_detect = ON?
+
+If gyro_overflow_detect is ON and you clip a gate and spin fast with an ICM or other overflow-susceptible type of gyro, the overflow protection will kick in and disable all PIDs.  This will happen above 1950 degrees/second.  Because the FC then won't know which the actual direction of the spin, it just slows down all motors to their minimum / idle throttle value until the spin resolves passively.  This can take several seconds.  Normal behaviour only returns when all axes fall below 1850 degrees per second.  Although it is slowing down, 1850 degrees/second is still a very fast spin.  From this point it can take quite a while to recover if there is mixed pitch and roll wobble as well as the spin.  yaw_spin_recovery, if configured at a low threshold (say 800) will speed up this final recovery stage, but not make a big overall difference.
 
 ### I have an ICM gyro and want the quickest possible spin resolution, should I set gyro_overflow_detect = OFF?
 
