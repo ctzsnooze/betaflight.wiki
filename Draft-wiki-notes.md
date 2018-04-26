@@ -11,7 +11,7 @@ LOS acro pilots who use high yaw rates may prefer to disable this function.
 
 yaw_spin_recovery can be enabled or disabled in the CLI:
 
-```set yaw_spin_recovery = ON``` or ```set yaw_spin_recovery = OFF``  
+```set yaw_spin_recovery = ON``` or ```set yaw_spin_recovery = OFF``` 
 
 The 'threshold' value is the spin rate, in degrees per second, at which the spin protection kicks in.  The default threshold of 1950 was chosen to minimise false triggering.  For FPV, a lower value, e.g. around 800-1000, or 100-200 above your maximum configured yaw rate, is recommended.  
 
