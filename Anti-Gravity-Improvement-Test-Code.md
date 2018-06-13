@@ -12,9 +12,10 @@ Please read the notes below before trying this out:
 
 ## Notes:
 
-- throttle boost must be ON to enable the filter - can be set at 1 to just make this code work or your usual value > 0.
+- throttle boost must be ON to enable this code - it can be set at 1 to just make this code work or your usual value > 0.
 - AG threshold is ignored; the effect is smooth and related to how quickly throttle stick is moved 
 - I honestly have no idea what the optimal gain value would be - start with your usual AG gain value, that should be close, but be prepared to go up and down in BIG steps (like half or double) until you get a handle on what it does
-- Do a trial run with AG gain of 0 to check out what it’s like with nothing, first
+- First do a trial run with AG gain of 0 to check out what it’s like with nothing.  Just fly forward and blip throttle up and down with no other input
+- Then try your usual AG gain and see what happens :-)
 - the least gain consistent with adequate stability would be prefered
 - some residual twitch at start and end of super fast throttle blips is inevitable with this code, no matter how high you push the gain,  that will remain until P is boosted, which this code does not do.
