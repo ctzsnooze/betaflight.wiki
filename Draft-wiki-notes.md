@@ -1,6 +1,6 @@
 ## Anti Gravity Test Code
 
-#WARNING - EXPERIMENTAL TEST CODE ONLY
+# WARNING - EXPERIMENTAL TEST CODE ONLY
 
 Intended to better stabilise pitch during throttle bobble inputs.
 
@@ -10,7 +10,7 @@ This code smoothly adjusts iTerm accumulation in proportion to an high-pass filt
 
 Please read the notes below before trying this out:
 
-##Notes:
+## Notes:
 
 - throttle boost must be ON to enable the filter - can be set at 1 to just make this code work or your usual value > 0.
 - AG threshold is ignored; the effect is smooth and related to how quickly throttle stick is moved 
