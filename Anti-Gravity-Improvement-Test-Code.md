@@ -6,7 +6,9 @@ Intended to better stabilise pitch during throttle bobble inputs.
 
 **Current anti-gravity code** is an all or none thing triggered by RC input throttle step height.  When any throttle step height exceeds threshold, I accumulation is multiplied by the anti gravity gain factor.  Below threshold nothing happens.  Step height depends on rate of throttle stick movement and on how frequently the RC steps occur.  A default of 300 will trigger on very fast inputs with SBus 9ms wide steps.  200 triggers earlier.  For faster TBS protocols, a proportional reduction in threshold is needed or it will never trigger.  Because TBS protocols change RC step interval dynamically, this will be problematic, triggering sometimes and not other times.
 
-**This code** smoothly increases rate of iTerm accumulation in proportion to rate of throttle change.  Threshold is not required and is ignored.  It does not care much about RC step interval.  It also amplifies P slightly during rapid throttle change.  P can be increased up to 50%.  The factor applied to P is 1/4 of the factor applied to I.  
+**This code** smoothly increases rate of iTerm accumulation in proportion to rate of throttle change.  Threshold is not required and is ignored.  It does not care much about RC step interval.  
+
+It also amplifies P slightly during rapid throttle change.  P can be increased up to 50%.  The factor applied to P is 1/4 of the factor applied to I.  
 
 The implementation re-uses the throttle boost method of generating the control value, using a high-pass on throttle to generate the 'derivative'.  Hence this code can only work if throttle boost is enabled - i.e. the feature must be active on your board, and throttle boost itself must be set to 1 or higher.  
 
