@@ -1,11 +1,18 @@
 ## Anti Gravity Test Code
 
-# WARNING - EXPERIMENTAL TEST CODE ONLY
+# WARNING - EXPERIMENTAL TEST CODE ONLY - Updated to 3.4 RC2.
 
-Intended to better stabilise pitch wobble and generally improve stability during fast throttle inputs than the old anti-gravity code.  Disabled by setting to 1000.  
+Intended to better stabilise pitch wobble and generally improve stability during fast throttle inputs.  Smoothly modifies anti-gravity gain as throttle rate of changes increases.  
 
-Updated to 3.4 RC2.
+When anti-gravity gain is set to 1000, nothing happens.
 
+Throttle boost feature must be active for this to work.
+
+set debug_mode = ITERM_RELAX will log the throttleHpf value to debug0 and the itermAccelerateNew factor to debug1.  
+
+If anti-gravity gain is set to 5, a fast throttle input will result in iTerm accumulation increase of about 5 times during the fastest part of the movement.  slower throttle inputs will result in lower effective anti-gravity gain.
+
+The throttle hpf value typically peaks at 0.1 (100 when logged) for fast inputs.  
 
 **Current anti-gravity code** is an all or none thing triggered by RC input throttle step height.  When any throttle step height exceeds threshold, I accumulation is multiplied by the anti gravity gain factor.  Below threshold nothing happens.  Step height depends on rate of throttle stick movement and on how frequently the RC steps occur.  A default of 300 will trigger on very fast inputs with SBus 9ms wide steps.  200 triggers earlier.  For faster TBS protocols, a proportional reduction in threshold is needed or it will never trigger.  Because TBS protocols change RC step interval dynamically, this will be problematic, triggering sometimes and not other times.
 
