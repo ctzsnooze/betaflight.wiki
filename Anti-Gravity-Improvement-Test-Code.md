@@ -4,13 +4,11 @@
 
 Intended to better stabilise pitch wobble and generally improve stability during fast throttle inputs.  Smoothly modifies anti-gravity gain as throttle rate of changes increases.  
 
-When anti-gravity gain is set to 1000, nothing happens.
-
-Throttle boost feature must be active for this to work.
+Throttle boost must be active for this to work.
 
 set debug_mode = ITERM_RELAX will log the throttleHpf value to debug0 and the itermAccelerateNew factor to debug1.  
 
-If anti-gravity gain is set to 5, a fast throttle input will result in iTerm accumulation increase of about 5 times during the fastest part of the movement.  slower throttle inputs will result in lower effective anti-gravity gain.
+When anti-gravity gain is set to 1000, nothing happens.  If anti-gravity gain is set to 5000, a fast throttle input will result in iTerm accumulation increase of about 5 times during the fastest part of the movement.  Slower throttle inputs will result in lower effective anti-gravity gain.
 
 The throttle hpf value typically peaks at 0.1 (100 when logged) for fast inputs.  
 
