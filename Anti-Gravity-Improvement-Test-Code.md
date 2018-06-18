@@ -2,7 +2,10 @@
 
 # WARNING - EXPERIMENTAL TEST CODE ONLY
 
-Intended to better stabilise pitch during throttle bobble inputs.
+Intended to better stabilise pitch wobble and generally improve stability during fast throttle inputs than the old anti-gravity code.  Disabled by setting to 1000.  
+
+Updated to 3.4 RC2.
+
 
 **Current anti-gravity code** is an all or none thing triggered by RC input throttle step height.  When any throttle step height exceeds threshold, I accumulation is multiplied by the anti gravity gain factor.  Below threshold nothing happens.  Step height depends on rate of throttle stick movement and on how frequently the RC steps occur.  A default of 300 will trigger on very fast inputs with SBus 9ms wide steps.  200 triggers earlier.  For faster TBS protocols, a proportional reduction in threshold is needed or it will never trigger.  Because TBS protocols change RC step interval dynamically, this will be problematic, triggering sometimes and not other times.
 
